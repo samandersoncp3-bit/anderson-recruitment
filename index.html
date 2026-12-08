@@ -8,6 +8,19 @@
 <title>Ledger &amp; Land Recruitment | Australia</title>
 <link rel="icon" type="image/svg+xml" href="ledger-and-land-logo.svg">
 <link rel="stylesheet" href="styles.css">
+<style>
+.feedback-strip{border-block:1px solid var(--line);background:var(--surface);padding-block:1.7rem}
+.feedback-header,.feedback-controls{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.feedback-header{justify-content:space-between}
+.feedback-header h2{font-size:clamp(1.45rem,3vw,2.25rem);margin:0}
+.feedback-header p,.feedback-controls span{font-size:.875rem;color:var(--muted);margin:0}
+.feedback-slides{min-height:7rem;padding-block:.8rem}
+.feedback-slides figure{margin:0}
+.feedback-slides blockquote{margin:0 0 .35rem;font-size:1.08rem;max-width:75ch}
+.feedback-slides figcaption{color:var(--brass);font-size:.9rem}
+.feedback-controls button{font:inherit;font-size:.875rem;color:var(--text);background:transparent;border:1px solid var(--line);padding:.3rem .65rem;cursor:pointer}
+.feedback-controls button:hover,.feedback-controls button:focus-visible{border-color:var(--brass);outline-offset:3px}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,24 +62,49 @@
 <g><title>Sydney: 14 positions</title><circle cx="422" cy="224" r="17" fill="#e1c38b" stroke="#101b18" stroke-width="3"/><text x="422" y="228.5" text-anchor="middle" font-size="13" font-weight="700" fill="#101b18">14</text></g>
 <g><title>Brisbane: 10 positions</title><circle cx="432" cy="166" r="17" fill="#e1c38b" stroke="#101b18" stroke-width="3"/><text x="432" y="170.5" text-anchor="middle" font-size="13" font-weight="700" fill="#101b18">10</text></g>
 </svg></section>
-<section id="feedback" class="process" aria-labelledby="feedback-title">
-<div class="wrap process-inner">
-<div><h2 id="feedback-title">Candidate and client feedback</h2><p>These fictional quotes illustrate the feedback section layout.</p></div>
-<div class="sectors">
-<details open><summary>Candidate feedback</summary><div><blockquote><small>Fictional example</small><p>“I knew what the role involved and what to expect at each interview. I appreciated getting an update afterwards without having to chase.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“We talked through my experience before my CV was shared. I understood why the role was worth exploring.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“I was moving from public practice into industry. It helped to talk through how my experience would translate.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“The salary range and working arrangements were clear from the first conversation.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“When the interview date changed, I was told straight away and given time to reschedule.”</p></blockquote></div></details>
-<details open><summary>Client feedback</summary><div><blockquote><small>Fictional example</small><p>“We needed a senior accountant who could manage a client portfolio. The shortlist made it clear who had that experience and why each person was worth meeting.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“We had a tight interview window. Having the interviews coordinated in one place saved our team time.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“The search brief helped us agree on which skills mattered most for our finance manager role.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“We could see which candidates had commercial leasing experience before deciding whom to meet.”</p></blockquote>
-<blockquote><small>Fictional example</small><p>“The updates made it easy to see how the search was progressing and where we could widen the brief.”</p></blockquote></div></details>
+<section id="feedback" class="feedback-strip" aria-labelledby="feedback-title"><div class="wrap">
+<div class="feedback-header"><h2 id="feedback-title">Candidate and client feedback</h2><p>Fictional names and quotes</p></div>
+<div class="feedback-slides" aria-live="off">
+<figure><blockquote>“I knew what the role involved and what to expect at each interview. I appreciated getting an update afterwards without having to chase.”</blockquote><figcaption>Emma Hayes · Candidate</figcaption></figure>
+<figure hidden><blockquote>“We needed a senior accountant who could manage a client portfolio. The shortlist made it clear who had that experience and why each person was worth meeting.”</blockquote><figcaption>Grace Morgan · Client</figcaption></figure>
+<figure hidden><blockquote>“We talked through my experience before my CV was shared. I understood why the role was worth exploring.”</blockquote><figcaption>Oliver Bennett · Candidate</figcaption></figure>
+<figure hidden><blockquote>“We had a tight interview window. Having the interviews coordinated in one place saved our team time.”</blockquote><figcaption>Liam Clarke · Client</figcaption></figure>
+<figure hidden><blockquote>“I was moving from public practice into industry. It helped to talk through how my experience would translate.”</blockquote><figcaption>Priya Rao · Candidate</figcaption></figure>
+<figure hidden><blockquote>“The search brief helped us agree on which skills mattered most for our finance manager role.”</blockquote><figcaption>Nadia Ellis · Client</figcaption></figure>
+<figure hidden><blockquote>“The salary range and working arrangements were clear from the first conversation.”</blockquote><figcaption>Daniel Lewis · Candidate</figcaption></figure>
+<figure hidden><blockquote>“We could see which candidates had commercial leasing experience before deciding whom to meet.”</blockquote><figcaption>Ethan Park · Client</figcaption></figure>
+<figure hidden><blockquote>“When the interview date changed, I was told straight away and given time to reschedule.”</blockquote><figcaption>Mia Tran · Candidate</figcaption></figure>
+<figure hidden><blockquote>“The updates made it easy to see how the search was progressing and where we could widen the brief.”</blockquote><figcaption>Sophie Reid · Client</figcaption></figure>
 </div>
-</div>
-</section>
+<div class="feedback-controls"><button type="button" data-feedback="previous">Previous</button><button type="button" data-feedback="toggle">Pause</button><button type="button" data-feedback="next">Next</button><span data-feedback-count>1 / 10</span></div>
+</div></section>
 </main>
 <footer class="wrap footer"><span>Ledger &amp; Land Recruitment · Australia</span><span><a href="https://unsplash.com/photos/black-concrete-building-BJcn5j83MVA">Photography by Kevin Angelsø</a> <a href="#top">Back to top</a></span></footer>
+<script>
+const feedback = document.getElementById('feedback');
+const slides = Array.from(feedback.querySelectorAll('figure'));
+const viewport = feedback.querySelector('.feedback-slides');
+const counter = feedback.querySelector('[data-feedback-count]');
+const toggle = feedback.querySelector('[data-feedback="toggle"]');
+let current = 0;
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showSlide(step) {
+  slides[current].hidden = true;
+  current = (current + step + slides.length) % slides.length;
+  slides[current].hidden = false;
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+}
+function updatePlayback() {
+  toggle.textContent = paused ? 'Play' : 'Pause';
+  viewport.setAttribute('aria-live', paused ? 'polite' : 'off');
+}
+feedback.querySelector('[data-feedback="previous"]').addEventListener('click', () => { paused = true; updatePlayback(); showSlide(-1); });
+feedback.querySelector('[data-feedback="next"]').addEventListener('click', () => { paused = true; updatePlayback(); showSlide(1); });
+toggle.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+updatePlayback();
+setInterval(() => {
+  if (!paused && !document.hidden && !feedback.matches(':hover') && !feedback.contains(document.activeElement)) showSlide(1);
+}, 6500);
+</script>
 </body>
 </html>
