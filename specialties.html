@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ledger &amp; Land Recruitment specialises in permanent accounting, finance and property placements across Australia.">
+<title>Specialties | Ledger &amp; Land Recruitment</title>
+<link rel="icon" type="image/svg+xml" href="ledger-and-land-logo.svg">
+<link rel="stylesheet" href="styles.css">
+<style>
+nav{flex-wrap:wrap}
+nav [aria-current="page"]{color:var(--brass);text-decoration:underline}
+@media(max-width:760px){.masthead{flex-wrap:wrap}}
+</style><style>
+[role="tablist"]{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}
+[role="tab"]{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);padding:.55rem .8rem;cursor:pointer}
+[role="tab"][aria-selected="true"]{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+[role="tab"]:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+[role="tabpanel"]{color:var(--muted);padding-block:.4rem}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+<a href="index.html"><img src="ledger-and-land-logo.svg" alt="Ledger &amp; Land Recruitment" width="740" height="190"></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="specialties.html" aria-current="page">Specialties</a><a href="how-we-work.html">How we work</a><a href="index.html#placements">Placements</a><a href="contact.html">Contact</a></nav>
+</header>
+<main id="main">
+<section id="specialties" class="wrap specialties" aria-labelledby="specialties-title">
+<div><h2 id="specialties-title">Find your specialty</h2>
+<p>We’ve done the work ourselves. Every specialist on our team has worked in the industries we recruit for, and together we bring <strong>15+ years of experience</strong> in accounting, finance and property roles.</p>
+<p>That firsthand experience shapes how we screen. We ask candidates for examples of work they’ve handled, assess their technical skills against the brief and explain why each shortlisted candidate is suited to the job. You get a clearer picture of who can do the work and where they may need support.</p></div>
+<div class="sectors"><div role="tablist" aria-label="Recruitment specialties"><button type="button" role="tab" id="sector-tab-0" aria-controls="sector-panel-0" aria-selected="true">Accounting &amp; Finance</button><button type="button" role="tab" id="sector-tab-1" aria-controls="sector-panel-1" aria-selected="false" tabindex="-1">Property</button></div><div role="tabpanel" id="sector-panel-0" aria-labelledby="sector-tab-0" tabindex="0"><p>Permanent appointments in public practice, in-house accounting, commercial finance and financial leadership.</p><ul><li>Public practice placements</li><li>Property accountant</li><li>Management accountant</li><li>Financial accountant</li><li>Finance manager</li><li>Financial controller</li><li>Commercial analyst</li></ul></div>
+<div role="tabpanel" id="sector-panel-1" aria-labelledby="sector-tab-1" tabindex="0" hidden><p>Permanent appointments for developers, commercial property managers and investment firms.</p><ul><li>Commercial property manager</li><li>Lease administrator</li><li>Property analyst</li><li>Development manager</li><li>Assistant development manager</li><li>Development analyst</li><li>Development coordinator</li></ul></div></div>
+</section>
+</main>
+<footer class="wrap footer"><span>Ledger &amp; Land Recruitment · Australia</span><span><a href="mailto:ledgerandland@gmail.com">ledgerandland@gmail.com</a> <a href="tel:+61499088591">+61 499 088 591</a></span><span><a href="#top">Back to top</a></span></footer>
+<script>
+const sectorTabs = Array.from(document.querySelectorAll('[role="tab"]'));
+function selectSector(tab) {
+  for (const item of sectorTabs) {
+    const active = item === tab;
+    item.setAttribute('aria-selected', active);
+    item.tabIndex = active ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+for (const tab of sectorTabs) {
+  tab.addEventListener('click', () => selectSector(tab));
+  tab.addEventListener('keydown', event => {
+    const index = sectorTabs.indexOf(tab);
+    const last = sectorTabs.length - 1;
+    const destination = {ArrowLeft:(index + last) % sectorTabs.length, ArrowRight:(index + 1) % sectorTabs.length, Home:0, End:last}[event.key];
+    if (destination === undefined) return;
+    event.preventDefault();
+    selectSector(sectorTabs[destination]);
+    sectorTabs[destination].focus();
+  });
+}
+</script>
+</body>
+</html>
