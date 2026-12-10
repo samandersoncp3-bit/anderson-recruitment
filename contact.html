@@ -13,6 +13,16 @@ nav{flex-wrap:wrap}
 nav [aria-current="page"]{color:var(--brass);text-decoration:underline}
 @media(max-width:760px){.masthead{flex-wrap:wrap}}
 </style>
+<style>
+#enquiry{max-width:34rem;margin-top:2rem}
+#enquiry h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+#enquiry label{display:block;margin-top:.8rem;font-weight:600}
+#enquiry input,#enquiry select,#enquiry textarea{display:block;width:100%;padding:.55rem .65rem;background:var(--ink);color:var(--text);border:1px solid var(--line);font:inherit}
+#enquiry :is(input,select,textarea,button):focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+#enquiry textarea{resize:vertical}
+#enquiry-help{color:var(--muted);margin-bottom:0}
+#enquiry button{border:0;cursor:pointer;font-size:1rem}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,9 +31,30 @@ nav [aria-current="page"]{color:var(--brass);text-decoration:underline}
 <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="specialties.html">Specialties</a><a href="how-we-work.html">How we work</a><a href="index.html#placements">Placements</a><a href="contact.html" aria-current="page">Contact</a></nav>
 </header>
 <main id="main">
-<section class="wrap specialties"><div><h1>Contact</h1></div><div><p>Talk to us about a vacancy or your next permanent role in accounting, finance or property.</p><p><a href="mailto:ledgerandland@gmail.com">ledgerandland@gmail.com</a></p><p><a href="tel:+61499088591">+61 499 088 591</a></p></div></section>
+<section class="wrap specialties"><div><h1>Contact</h1></div><div><p>Talk to us about a vacancy or your next permanent role in accounting, finance or property.</p><p><a href="mailto:ledgerandland@gmail.com">ledgerandland@gmail.com</a></p><p><a href="tel:+61499088591">+61 499 088 591</a></p><form id="enquiry">
+<h2>Make an enquiry</h2>
+<label for="enquiry-type">I’m a</label>
+<select id="enquiry-type" name="type" required><option value="">Choose one</option><option>Client</option><option>Candidate</option></select>
+<label for="enquiry-name">Name</label>
+<input id="enquiry-name" name="name" autocomplete="name" required maxlength="100">
+<label for="enquiry-email">Email</label>
+<input id="enquiry-email" name="email" type="email" autocomplete="email" required maxlength="150">
+<label for="enquiry-message">How can we help?</label>
+<textarea id="enquiry-message" name="message" rows="5" required maxlength="1200"></textarea>
+<p id="enquiry-help">This opens a draft in your email app. Review it and press Send there.</p>
+<button class="button" type="submit" aria-describedby="enquiry-help">Open email draft</button>
+</form></div></section>
 </main>
 <footer class="wrap footer"><span>Ledger &amp; Land Recruitment · Australia</span><span><a href="mailto:ledgerandland@gmail.com">ledgerandland@gmail.com</a> <a href="tel:+61499088591">+61 499 088 591</a></span><span><a href="#top">Back to top</a></span></footer>
 
+<script>
+document.getElementById('enquiry').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const subject = fields.get('type') + ' enquiry | Ledger & Land';
+  const body = ['Name: ' + fields.get('name'), 'Email: ' + fields.get('email'), '', fields.get('message')].join('\r\n');
+  window.location.href = 'mailto:ledgerandland@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
 </body>
 </html>
