@@ -11,7 +11,9 @@
 <style>
 .feedback-strip{border-block:1px solid var(--line);background:var(--surface);padding-block:1.7rem}
 .feedback-header,.feedback-controls{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
-.feedback-header{justify-content:space-between}
+.feedback-header{flex-direction:column;gap:.3rem}
+.feedback-strip{text-align:center}
+.feedback-controls{justify-content:center}
 .feedback-header h2{font-size:clamp(1.45rem,3vw,2.25rem);margin:0}
 .feedback-header p,.feedback-controls span{font-size:.875rem;color:var(--muted);margin:0}
 .feedback-slides{min-height:7rem;padding-block:.8rem}
@@ -20,7 +22,7 @@
   .feedback-slides figure:not([hidden]){animation:feedback-enter .45s ease-out both}
   @keyframes feedback-enter{from{opacity:0;transform:translateX(1rem)}to{opacity:1;transform:translateX(0)}}
 }
-.feedback-slides blockquote{margin:0 0 .35rem;font-size:1.08rem;max-width:75ch}
+.feedback-slides blockquote{margin:0 auto .35rem;font-size:1.08rem;max-width:75ch}
 .feedback-slides figcaption{color:var(--brass);font-size:.9rem}
 .feedback-controls button{font:inherit;font-size:.875rem;color:var(--text);background:transparent;border:1px solid var(--line);padding:.3rem .65rem;cursor:pointer}
 .feedback-controls button:hover,.feedback-controls button:focus-visible{border-color:var(--brass);outline-offset:3px}
