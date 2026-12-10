@@ -24,6 +24,10 @@ nav [aria-current="page"]{color:var(--brass);text-decoration:underline}
 .specialties-photo{margin-bottom:clamp(2rem,6vw,5rem);overflow:hidden;border:1px solid var(--line)}
 .specialties-photo img{display:block;width:100%;height:clamp(210px,33vw,400px);object-fit:cover;object-position:center}
 </style>
+<style>
+.specialties-stacked{grid-template-columns:minmax(0,1fr)}
+.specialties-stacked > div:first-child{max-width:72ch}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +36,8 @@ nav [aria-current="page"]{color:var(--brass);text-decoration:underline}
 <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="specialties.html" aria-current="page">Specialties</a><a href="how-we-work.html">How we work</a><a href="index.html#placements">Placements</a><a href="contact.html">Contact</a></nav>
 </header>
 <main id="main">
-<section id="specialties" class="wrap specialties" aria-labelledby="specialties-title">
-<div><h2 id="specialties-title">Accounting, finance and property recruitment</h2>
+<section id="specialties" class="wrap specialties specialties-stacked" aria-labelledby="specialties-title">
+<div><h2 id="specialties-title">Industries we specialise in</h2>
 <p>We’ve done the work ourselves. Every specialist on our team has worked in the industries we recruit for, and together we bring <strong>15+ years of experience</strong> in accounting, finance and property roles.</p>
 <p>That firsthand experience shapes how we screen. We ask candidates for examples of work they’ve handled, assess their technical skills against the brief and explain why each shortlisted candidate is suited to the job. You get a clearer picture of who can do the work and where they may need support.</p></div>
 <div class="sectors"><div role="tablist" aria-label="Recruitment specialties"><button type="button" role="tab" id="sector-tab-0" aria-controls="sector-panel-0" aria-selected="true">Accounting &amp; Finance</button><button type="button" role="tab" id="sector-tab-1" aria-controls="sector-panel-1" aria-selected="false" tabindex="-1">Property</button></div><div role="tabpanel" id="sector-panel-0" aria-labelledby="sector-tab-0" tabindex="0"><ul><li>Public practice accounting and advisory</li><li>Bookkeeping firms</li><li>Corporate and commercial businesses</li><li>Financial services</li></ul></div>
